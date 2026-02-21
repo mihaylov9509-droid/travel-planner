@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% load travel_extras %}
+
+{% block content %}
+<h2>{{ object.title }}</h2>
+
+<p><strong>Destination:</strong> {{ object.destination }}</p>
+<p><strong>Dates:</strong> {{ object.start_date }} – {{ object.end_date }}</p>
+<p><strong>Budget:</strong> €{{ object.budget }}</p>
+
+<hr>
+
+<h3>Activities</h3>
+
+<ul>
+    {% for ta in object.trip_activities.all %}
+        <li>
+            {{ ta.activity.name }}
+            ({{ ta.scheduled_date }})
+            - €{{ ta.activity.price }}
+        </li>
+    {% empty %}
+        <li>No activities added yet.</li>
+    {% endfor %}
+</ul>
+
+<p><strong>Total Activity Cost:</strong> €{% total_trip_cost object %}</p>
+
+<hr>
+
+<a href="{% url 'trip-edit' object.pk %}">Edit</a> |
+<a href="{% url 'trip-delete' object.pk %}">Delete</a>
+
+{% endblock %}

@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Activities</h2>
+
+<ul>
+    {% for activity in activities %}
+        <li>
+            {{ activity.name }} |
+            {{ activity.get_category_display }} |
+            {{ activity.duration_hours }}h |
+            €{{ activity.price }}
+        </li>
+    {% empty %}
+        <li>No activities yet.</li>
+    {% endfor %}
+</ul>
+
+{% endblock %}

@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Destinations</h2>
+
+<a href="{% url 'destination-create' %}" class="btn btn-primary mb-3">
+    Add Destination
+</a>
+
+<ul>
+    {% for destination in destinations %}
+        <li>
+            <a href="{% url 'destination-detail' destination.pk %}">
+                {{ destination.name }} - {{ destination.country }}
+            </a>
+        </li>
+    {% empty %}
+        <li>No destinations yet.</li>
+    {% endfor %}
+</ul>
+
+{% endblock %}

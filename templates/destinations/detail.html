@@ -1,0 +1,23 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>{{ object.name }}, {{ object.country }}</h2>
+
+<p>{{ object.description }}</p>
+<p><strong>Best season:</strong> {{ object.get_best_season_display }}</p>
+
+<a href="{% url 'destination-list' %}">Back</a>
+
+<a href="{% url 'destination-edit' object.pk %}">Edit</a>
+<a href="{% url 'destination-delete' object.pk %}">Delete</a>
+
+<h4>Trips:</h4>
+<ul>
+    {% for trip in object.trips.all %}
+        <li>{{ trip.title }}</li>
+    {% empty %}
+        <li>No trips yet.</li>
+    {% endfor %}
+</ul>
+
+{% endblock %}

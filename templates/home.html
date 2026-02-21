@@ -1,0 +1,14 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Plan Your Perfect Trip</h2>
+
+<p>Manage your destinations, trips and activities easily.</p>
+
+<ul>
+    <li><a href="{% url 'destination-list' %}">Manage Destinations</a></li>
+    <li><a href="{% url 'trip-list' %}">Manage Trips</a></li>
+    <li><a href="{% url 'activity-list' %}">Browse Activities</a></li>
+</ul>
+
+{% endblock %}
